@@ -1,0 +1,88 @@
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+// Define a struct to represent a quiz question
+struct QuizQuestion {
+    string question;
+    vector<string> options;
+    int correct_option_index;
+};
+
+// Define a struct to represent a quiz
+struct Quiz {
+    string name;
+    vector<QuizQuestion> questions;
+};
+
+// Function to display a question and get answer
+int display_question(const QuizQuestion& question) {
+    cout << question.question << endl;
+    for (int i = 0; i < question.options.size(); i++) {
+        cout << i + 1 << ". " << question.options[i] << endl;
+    }
+
+    int answer;
+    cout << "Enter your answer: ";
+    cin >> answer;
+    return answer;
+}
+
+// Function to take quiz and return score
+int take_quiz(const Quiz& quiz) {
+    int score = 0;
+
+    for (int i = 0; i < quiz.questions.size(); i++) {
+        QuizQuestion question = quiz.questions[i];
+        int answer = display_question(question);
+
+        if (answer == question.correct_option_index + 1) {
+            cout << "Correct!" << endl;
+            score++;
+        } else {
+            cout << "Incorrect. The correct answer is: "
+                 << question.options[question.correct_option_index] << endl;
+        }
+        cout << endl;
+    }
+    return score;
+}
+
+int main() {
+    // Create a quiz
+    Quiz quiz;
+    quiz.name = "General Knowledge Quiz";
+
+    QuizQuestion question1;
+    question1.question = "What is the capital of France?";
+    question1.options = {"New York", "Paris", "London", "Berlin"};
+    question1.correct_option_index = 1;
+    quiz.questions.push_back(question1);
+
+    QuizQuestion question2;
+    question2.question = "What is the largest organ in the human body?";
+    question2.options = {"Brain", "Heart", "Skin", "Liver"};
+    question2.correct_option_index = 2;
+    quiz.questions.push_back(question2);
+
+    QuizQuestion question3;
+    question3.question = "What is the currency of Japan?";
+    question3.options = {"Euro", "Yen", "Dollar", "Pound"};
+    question3.correct_option_index = 1;
+    quiz.questions.push_back(question3);
+    
+    QuizQuestion question4;
+    question4.question = "Which ocean is the largest?";
+    question4.options = {"Indian ocean","Atlantic ocean","Antarctic ocean","Pacific ocean"};
+    question4.correct_option_index = 3;
+    quiz.questions.push_back(question4);
+    
+
+    // Take the quiz
+    int score = take_quiz(quiz);
+
+    cout << "Your score is: " << score
+         << " out of " << quiz.questions.size() << endl;
+
+    return 0;
